@@ -63,18 +63,15 @@
                   {% if paper.cageurl %}<a href="{{ paper.cageurl }}">CAGE</a>{% endif %}
                 </p>
               {% endif %}
+              {% assign slug = paper.permalink | split: '/' | last %}
               {% if paper.paperurl == nil and abstract != '' %}
-                <details>
-                  <summary>Abstract</summary>
-                  <p>{{ abstract }}</p>
-                </details>
+                <button class="toggle" type="button" aria-controls="abstract-{{ slug }}">Abstract</button>
+                <div class="panel" id="abstract-{{ slug }}"><p>{{ abstract }}</p></div>
               {% endif %}
               {% if paper.talks.size > 0 %}
                 {% assign talks = paper.talks | sort: "year" | reverse %}
-                <details>
-                  <summary>Presentations</summary>
-                  <ul class="small">{% for talk in talks %}<li>{{ talk.year }}: {{ talk.venue }}</li>{% endfor %}</ul>
-                </details>
+                <button class="toggle" type="button" aria-controls="talks-{{ slug }}">Presentations</button>
+                <div class="panel" id="talks-{{ slug }}"><ul class="small">{% for talk in talks %}<li>{{ talk.year }}: {{ talk.venue }}</li>{% endfor %}</ul></div>
               {% endif %}
               </div>
             </div>
@@ -84,5 +81,17 @@
     {% endfor %}
   </main>
 
+  <script>
+    // Without JavaScript the panels simply stay open and the buttons do nothing.
+    document.querySelectorAll('.toggle').forEach(function (button) {
+      var panel = document.getElementById(button.getAttribute('aria-controls'));
+      panel.hidden = true;
+      button.setAttribute('aria-expanded', 'false');
+      button.addEventListener('click', function () {
+        panel.hidden = !panel.hidden;
+        button.setAttribute('aria-expanded', String(!panel.hidden));
+      });
+    });
+  </script>
 </body>
 </html>

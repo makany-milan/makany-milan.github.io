@@ -1,7 +1,7 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;font:17px/1.55 Figtree,system-ui,sans-serif;color:#161616;background:#fff}
 a{color:inherit;text-underline-offset:3px}
-a:focus-visible,summary:focus-visible{outline:3px solid #161616;outline-offset:3px}
+a:focus-visible{outline:3px solid #161616;outline-offset:3px}
 .wrap{padding-left:max(20px,calc((100% - 1160px)/2));padding-right:max(20px,calc((100% - 1160px)/2))}
 
 .top{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:0 24px;padding-top:8px}
@@ -24,15 +24,15 @@ h3{margin:0;font-size:21px;font-weight:600;line-height:1.28;text-wrap:balance}
 .paper p{margin:0 0 12px;max-width:68ch}
 .paper .coverage{margin:4px 0 0;max-width:none;font-size:15px}
 .paper .co{margin:4px 0 0;font-size:15px;color:#555}
-summary{list-style:none;cursor:pointer;display:inline-block;line-height:36px;font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
-summary::-webkit-details-marker{display:none}
-details[open] summary{margin-bottom:12px}
+.toggle{min-height:36px;padding:0;border:0;background:none;color:inherit;font:600 15px/36px Figtree,system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.toggle:focus-visible{outline:3px solid #161616;outline-offset:3px}
+.panel{order:1;flex-basis:100%}
+.panel[hidden]{display:none}
 .small{font-size:15px}
 ul.small{margin:0 0 12px;padding-left:20px}
 .paper .highlight{display:flex;flex-wrap:wrap;gap:0 20px;margin:4px 0 0;max-width:none;font-size:15px;font-weight:600;color:#1d4f91}
 .actions{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px 20px;margin-top:6px}
 .paper .links{display:flex;flex-wrap:wrap;gap:8px;margin:0;max-width:none}
-details[open]{flex-basis:100%}
 .links a{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border:1px solid #bdbdbd;border-radius:4px;background:#fff;font-size:14px;text-decoration:none}
 .links a:hover{border-color:#161616}
 @media(max-width:600px){.upcoming{flex-basis:100%}}
