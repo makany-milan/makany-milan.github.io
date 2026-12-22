@@ -18,12 +18,12 @@ h1{margin:0 0 10px;font-size:clamp(34px,4vw,44px);font-weight:700;line-height:1.
 .upcoming strong{display:block}
 
 .papers{padding-bottom:48px}
-.papers h2{margin:0;padding:18px 0 8px;font-size:26px;line-height:1.2;border-bottom:2px solid #161616}
-.paper{border-bottom:1px solid #d6d6d6;padding:14px 0}
+.papers h2{margin:0;padding:8px 0 6px;font-size:24px;line-height:1.2;border-bottom:2px solid #161616}
+.paper{border-bottom:1px solid #d6d6d6;padding:9px 0}
 h3{margin:0;font-size:21px;font-weight:600;line-height:1.28;text-wrap:balance}
 .paper p{margin:0 0 12px;max-width:68ch}
 .paper .co{margin:4px 0 0;font-size:15px;color:#555}
-summary{list-style:none;cursor:pointer;display:inline-block;padding-top:10px;font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+summary{list-style:none;cursor:pointer;display:inline-block;line-height:36px;font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"Read abstract"}
 details[open] summary{margin-bottom:12px}
@@ -31,7 +31,9 @@ details[open] summary::after{content:"Close abstract"}
 .small{font-size:15px}
 ul.small{margin:-8px 0 12px;padding-left:20px}
 .paper .highlight{display:flex;flex-wrap:wrap;gap:0 20px;margin:4px 0 0;max-width:none;font-size:15px;font-weight:600;color:#1d4f91}
-.paper .links{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0;max-width:none}
+.actions{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px 20px;margin-top:6px}
+.paper .links{display:flex;flex-wrap:wrap;gap:8px;margin:0;max-width:none}
+details[open]{flex-basis:100%}
 .links a{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border:1px solid #bdbdbd;border-radius:4px;background:#fff;font-size:14px;text-decoration:none}
 .links a:hover{border-color:#161616}
 @media(max-width:600px){.upcoming{flex-basis:100%}}

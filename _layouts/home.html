@@ -47,6 +47,7 @@
               {% if paper.status or paper.award %}
                 <p class="highlight">{% if paper.status %}<span>{{ paper.status }}</span>{% endif %}{% if paper.award %}<span>{{ paper.award_short | default: paper.award }}</span>{% endif %}</p>
               {% endif %}
+              <div class="actions">
               {% if paper.paperurl or paper.ceprurl or paper.izaurl or paper.rfberlinurl or paper.cageurl %}
                 <p class="links">
                   {% if paper.paperurl %}<a href="{{ paper.paperurl }}">Paper, {{ paper.date | date: "%B %Y" }}</a>{% endif %}
@@ -73,6 +74,7 @@
                   {% endif %}
                 </details>
               {% endif %}
+              </div>
             </div>
           </article>
         {% endfor %}
