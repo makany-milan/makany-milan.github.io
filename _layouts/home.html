@@ -14,20 +14,26 @@
   <link rel="stylesheet" href="{{ base_path }}/assets/css/home.css">
 </head>
 <body>
-  <header class="head">
-    <img src="{{ base_path }}/images/profile-home.jpg" alt="Portrait of {{ site.author.name }}">
-    <div class="head__text">
-      <nav>
-        <a href="{{ base_path }}/teaching/">Teaching</a>
-        <a href="{{ base_path }}/cv/">CV</a>
-        <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>
-      </nav>
-      <div>
+  <div class="wrap">
+    <nav class="top">
+      <a href="{{ base_path }}/teaching/">Teaching</a>
+      <a href="{{ base_path }}/cv/">CV</a>
+      <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>
+    </nav>
+    <header class="head">
+      <img src="{{ base_path }}/images/profile-home.jpg" alt="Portrait of {{ site.author.name }}">
+      <div class="head__text">
         <h1>{{ site.author.name }}</h1>
         {{ content }}
       </div>
-    </div>
-  </header>
+      {% if page.upcoming.size > 0 %}
+        <aside class="upcoming">
+          <h2>Upcoming presentations</h2>
+          <ul>{% for talk in page.upcoming %}{% assign parts = talk | split: ": " %}<li><strong>{{ parts[0] }}</strong>{{ parts[1] }}</li>{% endfor %}</ul>
+        </aside>
+      {% endif %}
+    </header>
+  </div>
 
   <main class="wrap papers">
     {% for category in site.publication_category %}
@@ -81,18 +87,5 @@
     {% endfor %}
   </main>
 
-  <footer>
-    <div class="wrap foot">
-      <section>
-        <h2>Upcoming presentations</h2>
-        {% for talk in page.upcoming %}<p>{{ talk }}</p>{% endfor %}
-      </section>
-      <section>
-        <h2>Teaching and service</h2>
-        <p>{{ page.teaching }}</p>
-        {% if site.author.github %}<p><a href="https://github.com/{{ site.author.github }}">GitHub</a></p>{% endif %}
-      </section>
-    </div>
-  </footer>
 </body>
 </html>
