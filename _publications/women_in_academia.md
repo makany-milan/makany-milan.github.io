@@ -24,7 +24,7 @@ news:
     url: "https://fd.nl/opinie/1598177/universiteiten-verspillen-kostbaar-rendement"
 talks:
   - year: 2026
-    venue: "Research on Monday, Erasmus School of Economics; Tinbergen Institute Opening Conference: Science for Society; KTI-KRTK; 4th Diversity and Human Capital Workshop, University of Exeter; KTI-KRTK CERS; European Association of Labour Economists Conference, Barcelona; Nederlandse Economendag; IDEA Center, Erasmus University Rotterdam*; Hungarian Society of Economics-CEU, Budapest; OZSW Winter School, Rotterdam*"
+    venue: "Research on Monday, Erasmus School of Economics; Tinbergen Institute Opening Conference: Science for Society; KTI-KRTK; 4th Diversity and Human Capital Workshop, University of Exeter; KTI-KRTK CERS; European Association of Labour Economists Conference, Barcelona; Nederlandse Economendag; IDEA Center, Erasmus University Rotterdam; Hungarian Society of Economics-CEU, Budapest; OZSW Winter School, Rotterdam*"
   - year: 2025
     venue: "PhD Seminar, Erasmus School of Economics; PhD Seminar, Tinbergen Institute"
 ---
