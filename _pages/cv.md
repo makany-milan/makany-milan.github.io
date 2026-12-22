@@ -37,6 +37,7 @@ Paul David Best Junior Paper Award, Workshop on the Organisation, Economics and 
 - Talent Economics Conference 2026, Rome
 - Nederlandse Economendag, The Hague
 - IDEA Center, Erasmus University Rotterdam\*
+- Hungarian Society of Economics-CEU, Budapest
 
 ### 2025
 
