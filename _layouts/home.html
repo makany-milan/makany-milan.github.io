@@ -56,7 +56,7 @@
               <div class="actions">
               {% if paper.paperurl or paper.ceprurl or paper.izaurl or paper.rfberlinurl or paper.cageurl %}
                 <p class="links">
-                  {% if paper.paperurl %}<a href="{{ paper.paperurl }}">Draft, {{ paper.date | date: "%B %Y" }}</a>{% endif %}
+                  {% if paper.paperurl %}<a href="{{ paper.paperurl }}">Working paper, {{ paper.date | date: "%B %Y" }}</a>{% endif %}
                   {% if paper.ceprurl %}<a href="{{ paper.ceprurl }}">CEPR</a>{% endif %}
                   {% if paper.izaurl %}<a href="{{ paper.izaurl }}">IZA</a>{% endif %}
                   {% if paper.rfberlinurl %}<a href="{{ paper.rfberlinurl }}">RFBerlin</a>{% endif %}
