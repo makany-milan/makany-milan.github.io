@@ -1,0 +1,97 @@
+---
+---
+{% include base_path %}
+<!doctype html>
+<html lang="{{ site.locale | slice: 0,2 }}">
+<head>
+  {% include home-head.html %}
+</head>
+<body>
+  <div class="wrap">
+    <nav class="top">
+      <a href="{{ base_path }}/teaching/">Teaching</a>
+      <a href="{{ base_path }}/cv/">CV</a>
+      <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>
+    </nav>
+    <header class="head">
+      <img src="{{ base_path }}/images/profile-home.jpg" alt="Portrait of {{ site.author.name }}">
+      <div class="head__text">
+        <h1>{{ site.author.name }}</h1>
+        {{ content }}
+      </div>
+      {% if page.upcoming.size > 0 %}
+        <aside class="upcoming">
+          <h2>Upcoming presentations</h2>
+          <ul>{% for talk in page.upcoming %}{% assign parts = talk | split: ": " %}<li><strong>{{ parts[0] }}</strong>{{ parts[1] }}</li>{% endfor %}</ul>
+        </aside>
+      {% endif %}
+    </header>
+  </div>
+
+  <main class="wrap papers">
+    {% for category in site.publication_category %}
+      {% assign papers = site.publications | where: "category", category[0] | reverse %}
+      {% if papers.size > 0 %}
+        <h2>{{ category[1].title }}</h2>
+        {% for paper in papers %}
+          {% assign abstract = paper.excerpt | strip_html | strip %}
+          <article class="paper" id="{{ paper.permalink | split: '/' | last }}">
+            <div class="paper__main">
+              <h3>{{ paper.title }}</h3>
+              {% if paper.collaborators %}
+                {% assign names = paper.collaborators | split: ", " %}
+                <p class="co">With {% for name in names %}{% unless forloop.first %}{% if forloop.last %} and {% else %}, {% endif %}{% endunless %}{{ name }}{% endfor %}</p>
+              {% else %}
+                <p class="co">Sole-authored</p>
+              {% endif %}
+              {% if paper.status or paper.award %}
+                <p class="highlight">{% if paper.status %}<span>{{ paper.status }}</span>{% endif %}{% if paper.award %}<span>{{ paper.award_short | default: paper.award }}</span>{% endif %}</p>
+              {% endif %}
+              {% if paper.blogs or paper.news %}
+                <p class="coverage">Coverage:
+                  {% for item in paper.blogs %}<a href="{{ item.url }}">{{ item.title }}</a>{% unless forloop.last and paper.news == nil %}, {% endunless %}{% endfor %}
+                  {% for item in paper.news %}<a href="{{ item.url }}">{{ item.title }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}
+                </p>
+              {% endif %}
+              <div class="actions">
+              {% if paper.paperurl or paper.ceprurl or paper.izaurl or paper.rfberlinurl or paper.cageurl %}
+                <p class="links">
+                  {% if paper.paperurl %}<a href="{{ paper.paperurl }}">Working paper, {{ paper.date | date: "%B %Y" }}</a>{% endif %}
+                  {% if paper.ceprurl %}<a href="{{ paper.ceprurl }}">CEPR</a>{% endif %}
+                  {% if paper.izaurl %}<a href="{{ paper.izaurl }}">IZA</a>{% endif %}
+                  {% if paper.rfberlinurl %}<a href="{{ paper.rfberlinurl }}">RFBerlin</a>{% endif %}
+                  {% if paper.cageurl %}<a href="{{ paper.cageurl }}">CAGE</a>{% endif %}
+                </p>
+              {% endif %}
+              {% assign slug = paper.permalink | split: '/' | last %}
+              {% if paper.paperurl == nil and abstract != '' %}
+                <button class="toggle" type="button" aria-controls="abstract-{{ slug }}">Abstract</button>
+                <div class="panel" id="abstract-{{ slug }}"><p>{{ abstract }}</p></div>
+              {% endif %}
+              {% if paper.talks.size > 0 %}
+                {% assign talks = paper.talks | sort: "year" | reverse %}
+                <button class="toggle" type="button" aria-controls="talks-{{ slug }}">Presentations</button>
+                <div class="panel" id="talks-{{ slug }}"><ul class="small">{% for talk in talks %}<li>{{ talk.year }}: {{ talk.venue }}</li>{% endfor %}</ul></div>
+              {% endif %}
+              </div>
+            </div>
+          </article>
+        {% endfor %}
+      {% endif %}
+    {% endfor %}
+  </main>
+
+  <script>
+    // Without JavaScript the panels simply stay open and the buttons do nothing.
+    document.querySelectorAll('.toggle').forEach(function (button) {
+      var panel = document.getElementById(button.getAttribute('aria-controls'));
+      panel.hidden = true;
+      button.setAttribute('aria-expanded', 'false');
+      button.addEventListener('click', function () {
+        panel.hidden = !panel.hidden;
+        button.setAttribute('aria-expanded', String(!panel.hidden));
+      });
+    });
+  </script>
+</body>
+</html>

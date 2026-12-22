@@ -2,11 +2,9 @@
 layout: archive
 title: "Curriculum Vitae"
 permalink: /cv/
-author_profile: true
-hide_title: true
-archive_style: cv
 redirect_from:
   - /resume
+layout: plain
 ---
 
 {% include base_path %}

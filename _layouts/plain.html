@@ -1,0 +1,23 @@
+---
+---
+{% include base_path %}
+<!doctype html>
+<html lang="{{ site.locale | slice: 0,2 }}">
+<head>
+  {% include home-head.html %}
+</head>
+<body>
+  <div class="wrap">
+    <nav class="top">
+      <a class="top__name" href="{{ base_path }}/">{{ site.author.name }}</a>
+      <a href="{{ base_path }}/teaching/">Teaching</a>
+      <a href="{{ base_path }}/cv/">CV</a>
+      <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>
+    </nav>
+    <main class="page">
+      <h1>{{ page.title }}</h1>
+      {{ content }}
+    </main>
+  </div>
+</body>
+</html>
