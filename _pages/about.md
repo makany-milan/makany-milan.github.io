@@ -10,7 +10,6 @@ redirect_from:
   - /about.html
   - /research/
 upcoming:
-  - "December 2026: Hungarian Society of Economics-CEU, Budapest"
   - "March 2027: OZSW Winter School, Rotterdam"
 ---
 
