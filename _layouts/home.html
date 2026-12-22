@@ -41,8 +41,6 @@
               {% if paper.collaborators %}
                 {% assign names = paper.collaborators | split: ", " %}
                 <p class="co">With {% for name in names %}{% unless forloop.first %}{% if forloop.last %} and {% else %}, {% endif %}{% endunless %}{{ name }}{% endfor %}</p>
-              {% else %}
-                <p class="co">Sole-authored</p>
               {% endif %}
               {% if paper.status or paper.award %}
                 <p class="highlight">{% if paper.status %}<span>{{ paper.status }}</span>{% endif %}{% if paper.award %}<span>{{ paper.award_short | default: paper.award }}</span>{% endif %}</p>
