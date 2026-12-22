@@ -1,0 +1,98 @@
+---
+---
+{% include base_path %}
+<!doctype html>
+<html lang="{{ site.locale | slice: 0,2 }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% include seo.html %}
+  <link href="{{ base_path }}/feed.xml" type="application/atom+xml" rel="alternate" title="{{ site.title }} Feed">
+  <link rel="icon" type="image/png" href="{{ base_path }}/images/favicon-32x32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="{{ base_path }}/images/apple-touch-icon-180x180.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="{{ base_path }}/assets/css/home.css">
+</head>
+<body>
+  <header class="head">
+    <img src="{{ base_path }}/images/profile-home.jpg" alt="Portrait of {{ site.author.name }}">
+    <div class="head__text">
+      <nav>
+        <a href="{{ base_path }}/teaching/">Teaching</a>
+        <a href="{{ base_path }}/cv/">CV</a>
+        <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>
+      </nav>
+      <div>
+        <h1>{{ site.author.name }}</h1>
+        {{ content }}
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap papers">
+    {% for category in site.publication_category %}
+      {% assign papers = site.publications | where: "category", category[0] | reverse %}
+      {% if papers.size > 0 %}
+        <h2>{{ category[1].title }}</h2>
+        {% for paper in papers %}
+          {% assign abstract = paper.excerpt | strip_html | strip %}
+          <article class="paper" id="{{ paper.permalink | split: '/' | last }}">
+            <div class="paper__main">
+              <h3>{{ paper.title }}</h3>
+              {% if paper.collaborators %}
+                {% assign names = paper.collaborators | split: ", " %}
+                <p class="co">With {% for name in names %}{% unless forloop.first %}{% if forloop.last %} and {% else %}, {% endif %}{% endunless %}{{ name }}{% endfor %}</p>
+              {% else %}
+                <p class="co">Sole-authored</p>
+              {% endif %}
+              {% if abstract != '' %}
+                <details>
+                  <summary></summary>
+                  <p>{{ abstract }}</p>
+                  {% if paper.blogs or paper.news %}
+                    <p class="small">Coverage:
+                      {% for item in paper.blogs %}<a href="{{ item.url }}">{{ item.title }}</a>{% unless forloop.last and paper.news == nil %}, {% endunless %}{% endfor %}
+                      {% for item in paper.news %}<a href="{{ item.url }}">{{ item.title }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}
+                    </p>
+                  {% endif %}
+                  {% if paper.talks.size > 0 %}
+                    {% assign talks = paper.talks | sort: "year" | reverse %}
+                    <p class="small">Presentations:</p>
+                    <ul class="small">{% for talk in talks %}<li>{{ talk.year }}: {{ talk.venue }}</li>{% endfor %}</ul>
+                  {% endif %}
+                </details>
+              {% endif %}
+            </div>
+            {% if paper.paperurl or paper.ceprurl or paper.izaurl or paper.rfberlinurl or paper.cageurl or paper.award %}
+              <div class="paper__side">
+                <p class="links">
+                  {% if paper.paperurl %}<a class="main" href="{{ paper.paperurl }}">Paper, {{ paper.date | date: "%B %Y" }}</a>{% endif %}
+                  {% if paper.ceprurl %}<a href="{{ paper.ceprurl }}">CEPR</a>{% endif %}
+                  {% if paper.izaurl %}<a href="{{ paper.izaurl }}">IZA</a>{% endif %}
+                  {% if paper.rfberlinurl %}<a href="{{ paper.rfberlinurl }}">RFBerlin</a>{% endif %}
+                  {% if paper.cageurl %}<a href="{{ paper.cageurl }}">CAGE</a>{% endif %}
+                </p>
+                {% if paper.award %}<p class="award">{{ paper.award_short | default: paper.award }}</p>{% endif %}
+              </div>
+            {% endif %}
+          </article>
+        {% endfor %}
+      {% endif %}
+    {% endfor %}
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <section>
+        <h2>Upcoming presentations</h2>
+        {% for talk in page.upcoming %}<p>{{ talk }}</p>{% endfor %}
+      </section>
+      <section>
+        <h2>Teaching and service</h2>
+        <p>{{ page.teaching }}</p>
+        {% if site.author.github %}<p><a href="https://github.com/{{ site.author.github }}">GitHub</a></p>{% endif %}
+      </section>
+    </div>
+  </footer>
+</body>
+</html>

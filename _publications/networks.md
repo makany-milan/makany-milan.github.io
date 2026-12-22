@@ -1,5 +1,5 @@
 ---
-title: "Opportunities or Exploiting Opportunities? Evidence on Gender Gaps in Professional Networks from academia"
+title: "Opportunities or Exploiting Opportunities? Evidence on Gender Gaps in Professional Networks from Academia"
 collection: publications
 category: progress
 permalink: /research/makany_networks
