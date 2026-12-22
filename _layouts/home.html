@@ -47,6 +47,12 @@
               {% if paper.status or paper.award %}
                 <p class="highlight">{% if paper.status %}<span>{{ paper.status }}</span>{% endif %}{% if paper.award %}<span>{{ paper.award_short | default: paper.award }}</span>{% endif %}</p>
               {% endif %}
+              {% if paper.blogs or paper.news %}
+                <p class="coverage">Coverage:
+                  {% for item in paper.blogs %}<a href="{{ item.url }}">{{ item.title }}</a>{% unless forloop.last and paper.news == nil %}, {% endunless %}{% endfor %}
+                  {% for item in paper.news %}<a href="{{ item.url }}">{{ item.title }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}
+                </p>
+              {% endif %}
               <div class="actions">
               {% if paper.paperurl or paper.ceprurl or paper.izaurl or paper.rfberlinurl or paper.cageurl %}
                 <p class="links">
@@ -57,21 +63,17 @@
                   {% if paper.cageurl %}<a href="{{ paper.cageurl }}">CAGE</a>{% endif %}
                 </p>
               {% endif %}
-              {% if abstract != '' %}
+              {% if paper.paperurl == nil and abstract != '' %}
                 <details>
-                  <summary></summary>
+                  <summary>Abstract</summary>
                   <p>{{ abstract }}</p>
-                  {% if paper.blogs or paper.news %}
-                    <p class="small">Coverage:
-                      {% for item in paper.blogs %}<a href="{{ item.url }}">{{ item.title }}</a>{% unless forloop.last and paper.news == nil %}, {% endunless %}{% endfor %}
-                      {% for item in paper.news %}<a href="{{ item.url }}">{{ item.title }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}
-                    </p>
-                  {% endif %}
-                  {% if paper.talks.size > 0 %}
-                    {% assign talks = paper.talks | sort: "year" | reverse %}
-                    <p class="small">Presentations:</p>
-                    <ul class="small">{% for talk in talks %}<li>{{ talk.year }}: {{ talk.venue }}</li>{% endfor %}</ul>
-                  {% endif %}
+                </details>
+              {% endif %}
+              {% if paper.talks.size > 0 %}
+                {% assign talks = paper.talks | sort: "year" | reverse %}
+                <details>
+                  <summary>Presentations</summary>
+                  <ul class="small">{% for talk in talks %}<li>{{ talk.year }}: {{ talk.venue }}</li>{% endfor %}</ul>
                 </details>
               {% endif %}
               </div>
