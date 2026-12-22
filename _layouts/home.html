@@ -38,6 +38,7 @@
           <article class="paper" id="{{ paper.permalink | split: '/' | last }}">
             <div class="paper__main">
               <h3>{{ paper.title }}</h3>
+              {% if paper.status %}<p class="status">{{ paper.status }}</p>{% endif %}
               {% if paper.collaborators %}
                 {% assign names = paper.collaborators | split: ", " %}
                 <p class="co">With {% for name in names %}{% unless forloop.first %}{% if forloop.last %} and {% else %}, {% endif %}{% endunless %}{{ name }}{% endfor %}</p>

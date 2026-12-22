@@ -52,3 +52,4 @@ ul.small{margin:-8px 0 12px;padding-left:20px}
 .page li{margin-bottom:6px}
 .page hr{display:none}
 .page .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;background:#161616;color:#fff;font-weight:600;font-size:15px;text-decoration:none}
+.paper .status{display:inline-block;margin:8px 0 2px;padding:3px 10px;background:#161616;color:#fff;font-size:15px;font-weight:600}
