@@ -57,7 +57,7 @@
                 <p class="links">{% if paper.paperurl %}<a href="{{ paper.paperurl }}">Working paper, {{ paper.date | date: "%B %Y" }}</a>{% endif %}</p>
               {% endif %}
               {% assign slug = paper.permalink | split: '/' | last %}
-              {% if paper.paperurl == nil and abstract != '' %}
+              {% if abstract != '' %}
                 <button class="toggle" type="button" aria-controls="abstract-{{ slug }}">Abstract</button>
                 <div class="panel" id="abstract-{{ slug }}"><p>{{ abstract }}</p></div>
               {% endif %}
