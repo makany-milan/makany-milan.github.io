@@ -38,12 +38,23 @@
           <article class="paper" id="{{ paper.permalink | split: '/' | last }}">
             <div class="paper__main">
               <h3>{{ paper.title }}</h3>
-              {% if paper.status %}<p class="status">{{ paper.status }}</p>{% endif %}
               {% if paper.collaborators %}
                 {% assign names = paper.collaborators | split: ", " %}
                 <p class="co">With {% for name in names %}{% unless forloop.first %}{% if forloop.last %} and {% else %}, {% endif %}{% endunless %}{{ name }}{% endfor %}</p>
               {% else %}
                 <p class="co">Sole-authored</p>
+              {% endif %}
+              {% if paper.status or paper.award %}
+                <p class="highlight">{% if paper.status %}<span>{{ paper.status }}</span>{% endif %}{% if paper.award %}<span>{{ paper.award_short | default: paper.award }}</span>{% endif %}</p>
+              {% endif %}
+              {% if paper.paperurl or paper.ceprurl or paper.izaurl or paper.rfberlinurl or paper.cageurl %}
+                <p class="links">
+                  {% if paper.paperurl %}<a href="{{ paper.paperurl }}">Paper, {{ paper.date | date: "%B %Y" }}</a>{% endif %}
+                  {% if paper.ceprurl %}<a href="{{ paper.ceprurl }}">CEPR</a>{% endif %}
+                  {% if paper.izaurl %}<a href="{{ paper.izaurl }}">IZA</a>{% endif %}
+                  {% if paper.rfberlinurl %}<a href="{{ paper.rfberlinurl }}">RFBerlin</a>{% endif %}
+                  {% if paper.cageurl %}<a href="{{ paper.cageurl }}">CAGE</a>{% endif %}
+                </p>
               {% endif %}
               {% if abstract != '' %}
                 <details>
@@ -63,18 +74,6 @@
                 </details>
               {% endif %}
             </div>
-            {% if paper.paperurl or paper.ceprurl or paper.izaurl or paper.rfberlinurl or paper.cageurl or paper.award %}
-              <div class="paper__side">
-                <p class="links">
-                  {% if paper.paperurl %}<a class="main" href="{{ paper.paperurl }}">Paper, {{ paper.date | date: "%B %Y" }}</a>{% endif %}
-                  {% if paper.ceprurl %}<a href="{{ paper.ceprurl }}">CEPR</a>{% endif %}
-                  {% if paper.izaurl %}<a href="{{ paper.izaurl }}">IZA</a>{% endif %}
-                  {% if paper.rfberlinurl %}<a href="{{ paper.rfberlinurl }}">RFBerlin</a>{% endif %}
-                  {% if paper.cageurl %}<a href="{{ paper.cageurl }}">CAGE</a>{% endif %}
-                </p>
-                {% if paper.award %}<p class="award">{{ paper.award_short | default: paper.award }}</p>{% endif %}
-              </div>
-            {% endif %}
           </article>
         {% endfor %}
       {% endif %}
