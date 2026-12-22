@@ -1,7 +1,7 @@
 ---
 permalink: /
-title: "Milan Makany, Economics"
-seo_title: "Milan Makany, Economics"
+title: "Milan Makany"
+seo_title: "Milan Makany"
 description: "PhD candidate in economics at the Erasmus School of Economics. Research on gender, diversity, networks and the economics of science."
 excerpt: "PhD candidate in economics at the Erasmus School of Economics. Research on gender, diversity, networks and the economics of science."
 layout: home
