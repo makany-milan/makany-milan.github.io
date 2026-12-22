@@ -24,8 +24,8 @@
 
   <main class="wrap papers">
     {% if page.upcoming.size > 0 %}
-      <h2 class="later">Upcoming presentations</h2>
-      <ul class="upcoming later">{% for talk in page.upcoming %}{% assign parts = talk | split: ": " %}<li><span>{{ parts[0] }}</span>{{ parts[1] }}</li>{% endfor %}</ul>
+      <h2>Upcoming presentations</h2>
+      <ul class="upcoming">{% for talk in page.upcoming %}{% assign parts = talk | split: ": " %}<li><span>{{ parts[0] }}</span>{{ parts[1] }}</li>{% endfor %}</ul>
     {% endif %}
     {% for category in site.publication_category %}
       {% assign papers = site.publications | where: "category", category[0] | reverse %}
